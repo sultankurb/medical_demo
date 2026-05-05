@@ -10,6 +10,7 @@ class AppsConfig(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=f"{BASE_DIR}/.env"
     )
+    BASE_URL: str = "http://localhost:8000"
 
 
 def get_settings() -> AppsConfig:

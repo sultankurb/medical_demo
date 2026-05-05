@@ -110,6 +110,19 @@
                     <p class="patient-field">
                         <strong>Updated at:</strong> {{ patient.updated_at }}
                     </p>
+                                          <p class="patient-field">
+                        <strong>ID:</strong> {{ patient.pk }}
+                    </p>
+
+                    <p class="patient-field">
+                        <a href="{{ url_for('patient_qr_code', patient_pk=patient.pk) }}">
+                            Show QR code
+                        </a>
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>First name:</strong> {{ patient.first_name }}
+                    </p>
 
                     <div class="records">
                         <h3 class="records-title">Medical records</h3>
