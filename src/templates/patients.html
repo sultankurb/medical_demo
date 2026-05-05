@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: #f0f2f5;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1a1a;
+        }
+
+        .patients-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            font-size: 32px;
+            color: #222;
+        }
+
+        .patients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .patient-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .patient-name {
+            margin: 0 0 15px 0;
+            font-size: 22px;
+            color: #007bff;
+        }
+
+        .patient-field {
+            margin: 8px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .patient-field strong {
+            color: #333;
+        }
+
+        .records {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .records-title {
+            margin: 0 0 10px 0;
+            font-size: 17px;
+        }
+
+        .empty-message {
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<div class="patients-container">
+    <h1 class="page-title">Patients</h1>
+
+    {% if patients %}
+        <div class="patients-grid">
+            {% for patient in patients %}
+                <article class="patient-card">
+                    <h2 class="patient-name">
+                        <a href="{{ url_for('patient_detail', patient_pk=patient.pk) }}">{{ patient.first_name }} {{ patient.last_name }}</a>
+                    </h2>
+                    <p class="patient-field">
+                        <strong>First name:</strong> {{ patient.first_name }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Last name:</strong> {{ patient.last_name }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Blood group:</strong> {{ patient.blood_group }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Public diagnosis:</strong>
+                        {{ patient.public_diagnosis or "No diagnosis" }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Hospital:</strong> {{ patient.hospital }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Created at:</strong> {{ patient.created_at }}
+                    </p>
+
+                    <p class="patient-field">
+                        <strong>Updated at:</strong> {{ patient.updated_at }}
+                    </p>
+
+                    <div class="records">
+                        <h3 class="records-title">Medical records</h3>
+
+                        {% if patient.records %}
+                            <ul>
+                                {% for record in patient.records %}
+                                    <li>{{ record }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="patient-field">No medical records</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-message">
+            No patients found.
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
