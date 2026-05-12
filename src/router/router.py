@@ -1,12 +1,17 @@
 import uuid
+import io
 
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+import base64
 
-from src.config.config import settings
+import qrcode
+from sqlalchemy import select
+
 from src.database.models.patients import PatientsORM
 from src.templates import templates
+
+from src.config.config import settings
 
 
 router = APIRouter(prefix="", tags=["patients"])
@@ -44,26 +49,6 @@ async def get_patients(request: Request, session: AsyncSession = Depends(get_db_
         context={"patients": result.scalars().unique()},
         request=request
     )
-
-
-import base64
-import io
-import uuid
-
-import qrcode
-from fastapi import APIRouter, Depends, Request
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-
-from src.config.config import settings
-from src.database.models.patients import PatientsORM
-from src.templates import templates
-
-
-router = APIRouter(prefix="", tags=["patients"])
-
-engine = create_async_engine(settings.DB_URL)
-async_session = async_sessionmaker(engine, expire_on_commit=False)
 
 
 async def get_db_session():
